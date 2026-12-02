@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Activity, AlertTriangle, Bell, Eye, GitBranch, LayoutDashboard, Menu, Plug, ShieldCheck, Siren } from "lucide-react";
+import { Activity, AlertTriangle, Bell, Eye, GitBranch, LayoutDashboard, Menu, Plug, Server, ShieldCheck, Siren } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Logo } from "@/components/tbh/Logo";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/dashboard")({
 
 const sideNav = [
   { icon: LayoutDashboard, label: "Overview" }, { icon: Eye, label: "Visibility" }, { icon: ShieldCheck, label: "Security" },
-  { icon: Activity, label: "Reliability" }, { icon: GitBranch, label: "Dependency map" }, { icon: Siren, label: "Incidents" }, { icon: Plug, label: "Integrations" },
+  { icon: Activity, label: "Reliability" }, { icon: GitBranch, label: "Dependency map" }, { icon: Plug, label: "Integrations" },
 ];
 const dot: Record<string, string> = { active: "bg-success", pending: "bg-warning", disconnected: "bg-destructive", never_connected: "bg-muted-foreground" };
 const sevLabel = (l: number) => (l >= 12 ? "Critical" : l >= 10 ? "High" : l >= 7 ? "Medium" : "Low");
@@ -51,6 +51,15 @@ function Dashboard() {
               <n.icon className="h-4 w-4 shrink-0" />{!collapsed && n.label}
             </button>
           ))}
+          <Link to="/assets" aria-label="Asset Registry" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent">
+            <Server className="h-4 w-4 shrink-0" />{!collapsed && "Asset Registry"}
+          </Link>
+          <Link to="/events" aria-label="Data Sources" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent">
+            <Activity className="h-4 w-4 shrink-0" />{!collapsed && "Data Sources"}
+          </Link>
+          <Link to="/events" hash="incidents" aria-label="Incidents" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent">
+            <Siren className="h-4 w-4 shrink-0" />{!collapsed && "Incidents"}
+          </Link>
         </nav>
       </aside>
       <div className="min-w-0 flex-1">
@@ -67,6 +76,9 @@ function Dashboard() {
           <div className="flex items-center gap-4 text-sm text-muted-foreground"><span className="hidden sm:inline">Last sync {synced}</span><Bell className="h-5 w-5" /></div>
         </header>
         <main className="space-y-6 p-6">
+          <Link to="/assets" className="inline-flex text-sm font-medium text-brand hover:underline md:hidden">Asset Registry</Link>
+          <Link to="/events" className="inline-flex text-sm font-medium text-brand hover:underline md:hidden">Data Sources</Link>
+          <Link to="/events" hash="incidents" className="inline-flex text-sm font-medium text-brand hover:underline md:hidden">Incidents</Link>
           {data.error && (
             <div role="alert" className="rounded-xl border border-destructive/50 bg-background p-4 text-sm text-destructive">Couldn't reach Wazuh ({data.error}). Showing sample data until the connection works.</div>
           )}

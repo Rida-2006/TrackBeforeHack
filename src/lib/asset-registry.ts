@@ -36,7 +36,8 @@ export const platformCatalog = [
   platforms: ReadonlyArray<readonly [string, string, Priority]>;
 }>;
 
-export const platforms = platformCatalog.flatMap(({ platforms }) => [...platforms]);
+type Platform = (typeof platformCatalog)[number]["platforms"][number];
+export const platforms = platformCatalog.flatMap<Platform>(({ platforms }) => [...platforms]);
 
 export const dataSources = [
   ["Application logs", "Errors, exceptions and failed requests"],
