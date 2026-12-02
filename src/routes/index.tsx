@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, Bot, Eye, GitBranch, Lock, ShieldCheck, Server, Siren } from "lucide-react";
 import { SiteHeader } from "@/components/tbh/SiteHeader";
 import { Logo } from "@/components/tbh/Logo";
+import { BusinessOnboarding } from "@/components/tbh/BusinessOnboarding";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,7 +48,7 @@ function Index() {
             TrackBeforeHack gives small and medium businesses with limited IT staff unified security, infrastructure visibility and intelligent incident response — free to deploy.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/dashboard" className="rounded-lg bg-cta px-6 py-3 font-medium text-cta-foreground hover:brightness-95">Get started</Link>
+            <a href="#onboarding" className="rounded-lg bg-cta px-6 py-3 font-medium text-cta-foreground hover:brightness-95">Get started</a>
             <Link to="/dashboard" className="rounded-lg border px-6 py-3 font-medium text-foreground hover:bg-accent">View live demo</Link>
             <a href="#features" className="px-2 py-3 font-medium text-brand hover:underline">Documentation →</a>
           </div>
@@ -62,7 +63,9 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-y bg-muted/50 py-20">
+      <BusinessOnboarding />
+
+      <section className="border-b bg-muted/50 py-20">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="text-2xl font-bold text-navy md:text-3xl">The problem for smaller businesses</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">

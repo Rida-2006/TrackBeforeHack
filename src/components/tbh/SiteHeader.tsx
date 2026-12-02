@@ -32,7 +32,7 @@ export function SiteHeader() {
               {n.items && (
                 <div className="invisible absolute left-0 top-full z-50 mt-3 w-52 rounded-lg border bg-popover p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   {n.items.map((i) => (
-                    <a key={i} href="#features" className="block rounded-md px-3 py-2 text-sm text-popover-foreground hover:bg-accent">{i}</a>
+                    <a key={i} href={i === "Onboarding" ? "#onboarding" : "#features"} className="block rounded-md px-3 py-2 text-sm text-popover-foreground hover:bg-accent">{i}</a>
                   ))}
                 </div>
               )}
@@ -51,6 +51,7 @@ export function SiteHeader() {
           {nav.map((n) => (
             <a key={n.label} href="#features" className="block py-2 text-foreground">{n.label}</a>
           ))}
+          <a href="#onboarding" onClick={() => setOpen(false)} className="block py-2 text-foreground">Onboarding</a>
           <Link to="/dashboard" className="mt-3 block rounded-lg bg-cta px-4 py-3 text-center font-medium text-cta-foreground">Install TrackBeforeHack</Link>
         </div>
       )}
