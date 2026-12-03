@@ -9,10 +9,15 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const pages = process.env.VITE_GITHUB_PAGES === "true";
+
 export default defineConfig({
+  ...(pages && {
+    vite: { base: "/TrackBeforeHack/" },
+    nitro: false,
+  }),
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+    // The hosted app uses the SSR error wrapper. The demo only prerenders the SPA shell.
+    ...(pages ? { spa: { enabled: true } } : { server: { entry: "server" } }),
   },
 });

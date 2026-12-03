@@ -15,6 +15,7 @@ export const getDashboard = createServerFn({ method: "GET" }).handler(async () =
 
 export const dashboardQuery = queryOptions({
   queryKey: ["dashboard"],
-  queryFn: () => getDashboard(),
+  queryFn: () =>
+    import.meta.env.VITE_GITHUB_PAGES === "true" ? demoDashboard() : getDashboard(),
   refetchInterval: 60_000,
 });

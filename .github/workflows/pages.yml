@@ -1,0 +1,53 @@
+name: Publish GitHub Pages demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Build static demo
+        run: bun run build
+        env:
+          VITE_GITHUB_PAGES: 'true'
+      - name: Add entry points for direct navigation
+        run: |
+          cd dist/client
+          cp _shell.html index.html
+          cp _shell.html 404.html
+          for route in dashboard assets events response; do
+            mkdir -p "$route"
+            cp _shell.html "$route/index.html"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
