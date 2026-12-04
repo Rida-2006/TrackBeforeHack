@@ -6,7 +6,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Logo } from "@/components/tbh/Logo";
 import { dashboardQuery } from "@/lib/wazuh.functions";
 
-export const Route = createFileRoute("/dashboard")({
+export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
       { title: "Dashboard — TrackBeforeHack" },
